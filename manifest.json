@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "JP Reader Local",
+  "version": "0.1.0",
+  "description": "Japanese reading and Vietnamese explanation using local Kuromoji and Ollama.",
+
+  "host_permissions": [
+    "http://127.0.0.1:11434/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "vendor/kuromoji.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dict/*.dat.gz"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}
